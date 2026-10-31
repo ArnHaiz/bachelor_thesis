@@ -47,7 +47,7 @@ def get_from_servers(servers, current_date, start_date, end_date):
         
         # not required for functionality, but this is to ensure to not overload the servers, per request of most mass data collection APIs
         sleep(1.5)
-        
+
     print(f'100% - End of data collection.')
     return results
 
@@ -80,26 +80,19 @@ def get_from_biorxiv(*, server, s_date, e_date, current_time, subject=None, curs
     if r == None or r == "":
         return None
     
-
-    abstracts = []
-    year_months = []
-    results = defaultdict(list)
-
     try:
+        abstracts = []
         dic = json.loads(r)['collection']
 
         for paper in dic:
             if is_usable(paper['license']):
                 abstracts.append(paper['abstract'])
-                year_months.append(paper['date'][:7])
 
-        for y in year_months:
-                results[y] = [abstracts[i] for i, x in enumerate(year_months) if x == y]
     except:
         print("Failed to extract data from BioRxiv.")
         return None
 
-    return results
+    return abstracts
 
 
 
@@ -130,24 +123,19 @@ def get_from_medrxiv(*, server, s_date, e_date, current_time, subject=None, curs
     if r == None or r == "":
         return None
     
-    abstracts = []
-    year_months = []
-    results = defaultdict(list)
     try:
+        abstracts = []
         dic = json.loads(r)['collection']
 
         for paper in dic:
             if is_usable(paper['license']):
                 abstracts.append(paper['abstract'])
-                year_months.append(paper['date'][:7])
 
-        for y in year_months:
-                results[y] = [abstracts[i] for i, x in enumerate(year_months) if x == y]
     except:
         print("Failed to extract data from MedRxiv.")
         return None
 
-    return results
+    return abstracts
 
 
 
@@ -180,8 +168,6 @@ def get_from_arxiv(*, server, s_date=None, e_date=None, subject=None, cursor=0, 
         return None
 
     abstracts = []
-    year_months = []
-    results = defaultdict(list)
     # max_ids_sim = 500
     # pdfs = []
 
@@ -193,17 +179,11 @@ def get_from_arxiv(*, server, s_date=None, e_date=None, subject=None, cursor=0, 
             for elem in paper:
                 for e in elem.iter():
                     match e.tag.split('}', 1)[1]:
-                        case 'datestamp':
-                            year_months.append(e.text[:7])
                         case 'license':
                             if not is_usable(e.text):
                                 break
                         case 'abstract':
                             abstracts.append(e.text)
-
-        # TODO if time available remove paper whilst sorting instead of going through all of them every time
-        for y in year_months:
-            results[y] = [abstracts[i] for i, x in enumerate(year_months) if x == y]
 
         # client = Client(page_size=max_ids_sim)
         # r = client.results(search=Search(id_list=ids))
@@ -223,4 +203,4 @@ def get_from_arxiv(*, server, s_date=None, e_date=None, subject=None, cursor=0, 
         print("Failed to extract data from ArXiv.")
         return None
 
-    return results
+    return abstracts
