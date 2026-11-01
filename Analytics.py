@@ -1,5 +1,6 @@
 from collections import defaultdict
 from month_range import Month, MonthRange
+import re
 
 
 MONTH_IN_YEAR = 12
@@ -30,14 +31,29 @@ def make_stats(words : list[str], data : list[defaultdict], s_date, e_date):
         date_data = []
         for d in data:
             if d.__contains__(date):
-                date_data.append(d[date])
+                date_data += d[date]
 
-        agg_data[date] = list(set(date_data))
+        single_data = list(set(date_data))
+        agg_data[date] = single_data
 
-        word_count_per_month[date] = sum([s.count(words[j]) for j in range(len(words))] for s in agg_data[date])
-        paper_count_per_month[date] = sum(sum(words[j] in d for d in agg_data[date]) for j in range(len(words)))
+        # TODO correct counting in word_count_per_month, fix regex I guess
+        word_count_per_month[date] = sum([hits(s, words[j]) for j in range(len(words))] for s in single_data)
+        paper_count_per_month[date] = len([abstract for abstract in agg_data[date] if hits_hot_one(abstract, words)])
 
-    nbr_paper = sum(len(a) for a in agg_data.values())
+    nbr_paper = len(single_data)
 
 
     return [nbr_paper, dict(word_count_per_month), dict(paper_count_per_month)]
+
+
+def hits(text, w):
+    return bool(re.search(r'\b'+re.escape(w) + r'\b', text, re.IGNORECASE))
+
+
+def hits_hot_one(text, words):
+    for w in words:
+        if bool(re.search(r'\b'+re.escape(w) + r'\b', text, re.IGNORECASE)):
+            print(f'{w} : True')
+            return True
+
+    return False
