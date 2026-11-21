@@ -1,14 +1,12 @@
-import calendar
 import json
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from time import sleep
-from month_range import Month, MonthRange
+from month_range import MonthRange
 
 import CST
 from Search import search
-from DateCounting import split_date, count_months
-from interval import get_interval
+
 
 
 is_usable = lambda license: not license in CST.unusable_licenses

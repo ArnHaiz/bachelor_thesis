@@ -1,6 +1,6 @@
 # List of preprint servers
 PRE_PRINT_SERVERS = ["https://api.biorxiv.org/details/biorxiv", "https://api.medrxiv.org/details/medrxiv", "https://export.arxiv.org/api/"]
-unusable_licenses = [] # TODO complete this list
+unusable_licenses = ["BY-ND 1.0", "BY-ND-NC 1.0", "BY-ND 2.0", "BY-NC-ND 2.0", "BY-ND 2.5", "BY-NC-ND 2.5", "BY-ND 3.0", "BY-NC-ND 3.0", "BY-ND 4.0", "BY-NC-ND 4.0"] # TODO complete this list
 
 # Start dates are decided to have a comparison of the situation not too long before the changes. Determined subjectively
 STANDARD_START_DATE = '2021-01-01'

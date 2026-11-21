@@ -1,5 +1,5 @@
 from collections import defaultdict
-from month_range import Month, MonthRange
+from month_range import MonthRange
 import re
 
 
