@@ -15,8 +15,10 @@ def make_stats(words : list[str], data : list[defaultdict], s_date, e_date):
     :param s_date: the first year and month from which the data has been collected
     :param e_date: the last year and month from which the data has been collected
 
-    :return: #TODO 
+    :return: list with the number of papers considered, the number of use of the words per month and the number of abstracts containing at least one of the words
     """
+
+    nbr_paper = 0
 
     agg_data = defaultdict(list)
     word_count_per_month = defaultdict(int)
@@ -30,17 +32,16 @@ def make_stats(words : list[str], data : list[defaultdict], s_date, e_date):
 
         date_data = []
         for d in data:
-            if d.__contains__(date):
+            if d.__contains__(date) and d[date] is not None:
                 date_data += d[date]
 
         single_data = list(set(date_data))
         agg_data[date] = single_data
 
-        # TODO correct counting in word_count_per_month, fix regex I guess
-        word_count_per_month[date] = sum([hits(s, words[j]) for j in range(len(words))] for s in single_data)
+        nbr_paper += len(single_data)
+        word_count_per_month[date] = sum(sum([hits(s, words[j]) for j in range(len(words))]) for s in single_data)
         paper_count_per_month[date] = len([abstract for abstract in agg_data[date] if hits_hot_one(abstract, words)])
 
-    nbr_paper = len(single_data)
 
 
     return [nbr_paper, dict(word_count_per_month), dict(paper_count_per_month)]
@@ -53,7 +54,6 @@ def hits(text, w):
 def hits_hot_one(text, words):
     for w in words:
         if bool(re.search(r'\b'+re.escape(w) + r'\b', text, re.IGNORECASE)):
-            print(f'{w} : True')
             return True
 
     return False

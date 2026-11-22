@@ -23,6 +23,7 @@ def get_from_servers(servers, current_date, start_date, end_date):
     :param current_date: date at the start of the program
     :param s_date: date to use as the starting date in the search, if specified
     :param e_date: date to use as the ending date in the search, if specified
+    
     :return: a list of dicts containing the abstracts of each server, organised by year and month
     """
 
