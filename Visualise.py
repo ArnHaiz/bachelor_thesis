@@ -11,6 +11,7 @@ def visualise(words, stats):
     """
     [nbr_paper, word_count_per_month, paper_count_per_month] = stats
 
+    print(f'Analysed {nbr_paper} papers abstracts.')
     fig, ax = plt.subplots()
     ax.bar(word_count_per_month.keys(), word_count_per_month.values(), color='limegreen', alpha=0.68, width=1, align="center")
     ax.hlines(paper_count_per_month.values(), xmin=np.arange(-0.5, len(word_count_per_month.keys())-0.5, 1), xmax=np.arange(0.5, len(word_count_per_month.keys())+0.5, 1), linewidth=3.2, color='coral')
