@@ -27,6 +27,8 @@ def make_stats(words : list[str], data : list[defaultdict], s_date, e_date):
     months = MonthRange.parse([s_date, e_date]).split()
     nbr_month = len(months)
 
+    f = open("./datas/stats.txt", "w")
+
     for i in range(nbr_month):
         date = str(months[i])
 
@@ -39,11 +41,16 @@ def make_stats(words : list[str], data : list[defaultdict], s_date, e_date):
         agg_data[date] = single_data
 
         nbr_paper += len(single_data)
-        word_count_per_month[date] = sum(sum([hits(s, words[j]) for j in range(len(words))]) for s in single_data)
-        paper_count_per_month[date] = len([abstract for abstract in agg_data[date] if hits_hot_one(abstract, words)])
+        s = sum(sum([hits(s, words[j]) for j in range(len(words))]) for s in single_data)
+        pprs = len([abstract for abstract in agg_data[date] if hits_hot_one(abstract, words)])
+        word_count_per_month[date] = s
+        paper_count_per_month[date] = pprs
+
+        f.write(f"{date}:{s},{pprs},{len(single_data)}\n")
 
 
-
+    f.write(f"nbr_paper={nbr_paper}\n")
+    f.close()
     return [nbr_paper, dict(word_count_per_month), dict(paper_count_per_month)]
 
 

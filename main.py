@@ -31,7 +31,7 @@ def start():
     data = get_from_servers(PRE_PRINT_SERVERS, current_date, s_date, e_date)
     no_none_data = [d for d in data if d is not None]
 
-    file = open(r'./datas/data.json', 'w')
+    file = open(r'./datas/abstracts.json', 'w')
     json.dump(no_none_data, file)
 
     if no_none_data is []:
