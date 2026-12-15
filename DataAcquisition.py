@@ -15,7 +15,7 @@ namespace = {'ns': 'http://www.openarchives.org/OAI/2.0/'}
 
 
 
-def get_from_servers(servers, current_date, start_date, end_date):
+def get_from_servers(servers, today, start_date, end_date):
     """ 
     collect data according to the arguments from the given servers one after the other.
     
@@ -42,7 +42,7 @@ def get_from_servers(servers, current_date, start_date, end_date):
         e_date = m.last_day.isoformat()
         print(s_date, 'to', e_date)
         for j in range(len(servers)):
-            results[j][str(m)] = serverIndex_to_function[j](server=servers[j], s_date=s_date, e_date=e_date, current_time=current_date)
+            results[j][str(m)] = serverIndex_to_function[j](server=servers[j], s_date=s_date, e_date=e_date, current_time=today)
         
         # not required for functionality, but this is to ensure to not overload the servers, per request of most mass data collection APIs
         sleep(1.5)

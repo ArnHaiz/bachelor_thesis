@@ -1,6 +1,6 @@
 import json
-import sys
 import datetime
+import sys
 
 from CST import PRE_PRINT_SERVERS
 from CST import BANNED_LIST
@@ -17,18 +17,25 @@ def start():
     then analysing and making statistics out of the data and finally visualising data.
     """
 
-    s_date, e_date = sys.argv[1:3]
-    current_date = str(datetime.datetime.today()).split()[0]
-    print(f"current day is {current_date}")
+    test = len(sys.argv) > 1
+    test_sd = '2025-11'
+    test_ed = '2026-02'
 
-    if not (s_date == "None" or e_date == "None"):
-        s_date = s_date[:7]
-        e_date = e_date[:7]
+    today = datetime.date.today()
+    print(today)
+    first = today.replace(day=1)
+    last_month = first - datetime.timedelta(days=1)
+    print(last_month)
+
+    if test:
+        s_date = test_sd
+        e_date = test_ed
     else:
         s_date = STANDARD_START_DATE[:7]
-        e_date = current_date[:7]
+        e_date = last_month.strftime("%Y-%m")
 
-    data = get_from_servers(PRE_PRINT_SERVERS, current_date, s_date, e_date)
+
+    data = get_from_servers(PRE_PRINT_SERVERS, today, s_date, e_date)
     no_none_data = [d for d in data if d is not None]
 
     file = open(r'./datas/abstracts.json', 'w')

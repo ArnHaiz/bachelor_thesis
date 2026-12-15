@@ -13,6 +13,9 @@ ARXIV_START_DATE = "2021-01-01"
 arxiv_namespace = {'ns': 'http://www.openarchives.org/OAI/2.0/'}
 
 
+DECISION_MONTH = '2026-01'
+
+
 # List of banned words slightly modified from the original, word combos separated by '+' or 'and' have been removed for
 # ease of use. This can be changed later if time and availability are in stock.
 #
