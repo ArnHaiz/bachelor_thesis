@@ -46,7 +46,6 @@ def visualise(words, stats):
     else:
         plt.xticks([x_ticks[0], x_ticks[-1]])
 
-    plt.savefig('fig2.jpg')
     plt.show()
 
     return
